@@ -56,6 +56,36 @@ class MainService {
     }
   }
 
+  Future<dynamic> searchMedicalHistory(dynamic body) async {
+    try {
+      final response = await _dio.post(
+        '/medical-history/where',
+        data: body,
+        // Forzar que el login no lleve el token antiguo
+      );
+
+      return response.data;
+    } on DioException catch (e) {
+      // Devolver mensaje de error más claro
+      return {'message': _mapDioError(e), 'error': true};
+    }
+  }
+
+  Future<dynamic> updateMedicalHistory(String id, dynamic body) async {
+    try {
+      final response = await _dio.put(
+        '/medical-history/$id',
+        data: body,
+        // Forzar que el login no lleve el token antiguo
+      );
+
+      return response.data;
+    } on DioException catch (e) {
+      // Devolver mensaje de error más claro
+      return {'message': _mapDioError(e), 'error': true};
+    }
+  }
+
   Future<dynamic> allVaccines(dynamic body) async {
     try {
       final response = await _dio.post(

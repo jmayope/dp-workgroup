@@ -22,7 +22,7 @@ export class MedicalHistoryController {
 
   @Put(':id')
   update(@Param('id') id: any, @Body() body: any) {
-    return this.medicalHistoryService.update(+id, body.updated);
+    return this.medicalHistoryService.update(id, body.updated);
   }
 
   @Delete(':id')

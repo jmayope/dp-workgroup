@@ -1,0 +1,9 @@
+{
+    "_id?": "asdasdasdasd",
+    "code?": "asdasdasd",
+    "creationDate?": "@datetime",
+    "details?": "$[]medical_history_detail",
+    "observation?": "asdasdasd",
+    "patient?": "$patient",
+    "status?": false
+}
