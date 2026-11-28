@@ -136,7 +136,8 @@ class VaccineApplicationController extends GetxController {
             "type": "V",
             "activity": "90714",
             "medicalStaff": userLoged.value.id,
-            "atentionDate": formatDateToYYYYMMDD(DateTime.now())
+            "attentionDate": formatDateDDMMYYYYWithSeparator(DateTime.now()),
+            "createAt": formatDateToISOWithTimezone(DateTime.now())
           }
         }
       }

@@ -97,6 +97,7 @@ class VaccineApplicationView extends GetView<VaccineApplicationController> {
               FilteringTextInputFormatter.digitsOnly,
               LengthLimitingTextInputFormatter(8),
             ],
+            maxLength: 8,
             style: const TextStyle(fontSize: 16, color: AppColors.navyDark),
             decoration: _decoracion(
               hint: 'DNI de la persona',
@@ -128,6 +129,10 @@ class VaccineApplicationView extends GetView<VaccineApplicationController> {
                 if (controller.existsPerson.value) {
                   await controller.resetSearch();
                 } else {
+                  if (controller.documentNumber.value.text.isEmpty) {
+                    Get.snackbar("Validación", "Ingrese un DNI para consultar");
+                    return;
+                  }
                   // TODO: buscar persona por DNI y luego setState(...)
                   FocusScope.of(Get.context!).unfocus();
                   

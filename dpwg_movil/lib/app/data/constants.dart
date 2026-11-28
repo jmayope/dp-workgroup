@@ -28,6 +28,14 @@ String formatDateToISOWithTimezone(DateTime date) {
   return date.toIso8601String();
 }
 
+String formatDateDDMMYYYYWithSeparator(DateTime date, {String separator = '/'}) {
+  final day = date.day.toString().padLeft(2, '0');
+  final month = date.month.toString().padLeft(2, '0');
+  final year = date.year.toString();
+
+  return '$day$separator$month$separator$year';
+}
+
 String capitalizeWords(String text) {
   return text
       .split(' ')
